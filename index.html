@@ -1,0 +1,3201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IdiomFun - Aprende Inglés y Español</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Nueva paleta de colores educativa y colorida */
+            --primary: #4361EE;
+            --primary-light: #4895EF;
+            --primary-dark: #3A0CA3;
+            --secondary: #F72585;
+            --secondary-light: #FF6B9D;
+            --accent: #4CC9F0;
+            --accent-light: #72EFDD;
+            --success: #06D6A0;
+            --warning: #FFD166;
+            --danger: #EF476F;
+            --light: #F8F9FA;
+            --dark: #2D3047;
+            --gray: #ADB5BD;
+            --border-radius: 20px;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e8f5 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(247, 37, 133, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(76, 201, 240, 0.08) 0%, transparent 30%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header y switch de idioma */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-switch-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .language-switch {
+            position: relative;
+            width: 70px;
+            height: 35px;
+        }
+
+        .language-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .language-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+        }
+
+        .language-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 5px;
+            bottom: 4.5px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        input:checked + .language-slider {
+            background-color: var(--secondary);
+        }
+
+        input:checked + .language-slider:before {
+            transform: translateX(34px);
+        }
+
+        .language-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .language-flag {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .flag-en {
+            background-image: url('https://flagcdn.com/w320/us.png');
+        }
+
+        .flag-es {
+            background-image: url('https://flagcdn.com/w320/es.png');
+        }
+
+        /* Página de bienvenida */
+        .welcome-section {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 50px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            animation: fadeIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, var(--primary), var(--accent), var(--secondary));
+        }
+
+        .welcome-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .language-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .language-option {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            width: 280px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-option:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .language-option-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+        }
+
+        .english-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        }
+
+        .spanish-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+        }
+
+        .language-option-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .language-option-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .start-button {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .start-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* Menú de módulos educativos */
+        .modules-section {
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .modules-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .module-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border-left: 6px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .module-card.completed {
+            border-left-color: var(--success);
+        }
+
+        .module-card.in-progress {
+            border-left-color: var(--warning);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .module-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+        }
+
+        .module-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background-color: var(--light);
+        }
+
+        .module-status.completed {
+            background-color: rgba(6, 214, 160, 0.2);
+            color: var(--success);
+        }
+
+        .module-status.in-progress {
+            background-color: rgba(255, 209, 102, 0.2);
+            color: var(--warning);
+        }
+
+        .module-status.not-started {
+            background-color: rgba(173, 181, 189, 0.2);
+            color: var(--gray);
+        }
+
+        .module-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .module-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .module-progress {
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 4px;
+            width: 0%;
+            transition: width 1.5s ease-out;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--gray);
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .module-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .module-button {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .module-button:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Contenedor de contenido del módulo */
+        .module-content-container {
+            display: none;
+            margin-top: 40px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .module-content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .module-content-title {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-module {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-module:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        /* Estilos para diferentes tipos de ejercicios */
+        .alphabet-container, .numbers-container, .greetings-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .letter-card, .number-card, .greeting-card {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter-card:hover, .number-card:hover, .greeting-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .pronunciation {
+            font-size: 14px;
+            margin-top: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        /* Estilos para días y meses */
+        .days-container, .months-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .day-card, .month-card {
+            background: linear-gradient(135deg, var(--secondary-light), var(--warning));
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 20px;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .day-card:hover, .month-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Estilos para verbos */
+        .verbs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .verb-card {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .verb-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .verb-translation {
+            font-size: 16px;
+            margin-top: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        .verb-example {
+            font-size: 14px;
+            margin-top: 5px;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+        }
+
+        /* Estilos para presentaciones */
+        .presentation-phrases {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .phrase-card {
+            background: linear-gradient(135deg, var(--success), var(--accent-light));
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phrase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .phrase-translation {
+            font-size: 14px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        /* Estilos para completar la palabra */
+        .complete-word-container {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .complete-word-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            text-align: center;
+        }
+
+        .word-to-complete {
+            font-size: 2.5rem;
+            letter-spacing: 10px;
+            text-align: center;
+            margin: 30px 0;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .letters-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .letter-option {
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .letter-option:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .letter-option.used {
+            background-color: var(--gray);
+            color: white;
+            border-color: var(--gray);
+            cursor: not-allowed;
+        }
+
+        .word-hint {
+            text-align: center;
+            color: var(--gray);
+            font-style: italic;
+            margin: 15px 0;
+        }
+
+        /* Estilos para escribir la palabra */
+        .write-word-container {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .image-hint {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            font-size: 60px;
+            color: var(--primary);
+        }
+
+        .image-hint img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .audio-hint {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .audio-button {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .audio-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .word-input-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .word-input {
+            width: 300px;
+            padding: 15px 20px;
+            border: 3px solid var(--primary);
+            border-radius: 12px;
+            font-size: 18px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .word-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.3);
+        }
+
+        /* Juego de adivinar */
+        .game-container {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .game-question {
+            font-size: 3rem;
+            margin: 30px 0;
+            color: var(--secondary);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .game-option {
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 15px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .game-option:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .game-feedback {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 20px 0;
+            min-height: 30px;
+        }
+
+        .correct {
+            color: var(--success);
+        }
+
+        .incorrect {
+            color: var(--danger);
+        }
+
+        .game-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .game-button {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .game-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-button.secondary {
+            background: linear-gradient(to right, var(--secondary), var(--secondary-light));
+        }
+
+        .score-container {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            color: var(--gray);
+            font-size: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* Animaciones */
+        @keyframes slideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        @keyframes celebration {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Elementos decorativos */
+        .floating-element {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            opacity: 0.3;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            width: 40px;
+            height: 40px;
+            animation-delay: 1s;
+            background: linear-gradient(135deg, var(--secondary-light), var(--warning));
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 30%;
+            left: 15%;
+            width: 70px;
+            height: 70px;
+            animation-delay: 2s;
+            background: linear-gradient(135deg, var(--accent), var(--success));
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .language-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .modules-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-title {
+                font-size: 2.2rem;
+            }
+            
+            .alphabet-container, .numbers-container, .greetings-container {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .days-container, .months-container {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .verbs-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .game-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-option {
+                width: 80%;
+            }
+            
+            .word-input {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos decorativos flotantes -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <div class="container">
+        <!-- Header con switch de idioma -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <div class="logo-text">IdiomFun</div>
+            </div>
+            <div class="language-switch-container">
+                <div class="language-label">
+                    <div class="language-flag flag-en"></div>
+                    <span id="lang-en">EN</span>
+                </div>
+                <label class="language-switch">
+                    <input type="checkbox" id="language-toggle">
+                    <span class="language-slider"></span>
+                </label>
+                <div class="language-label">
+                    <div class="language-flag flag-es"></div>
+                    <span id="lang-es">ES</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sección de bienvenida -->
+        <section class="welcome-section">
+            <h1 class="welcome-title" id="welcome-title">Welcome to IdiomFun!</h1>
+            <p class="welcome-subtitle" id="welcome-subtitle">Learn English and Spanish in a fun, interactive and animated way. Choose the language you want to learn and start your educational journey today!</p>
+            
+            <div class="language-options">
+                <div class="language-option" id="english-option">
+                    <div class="language-option-icon english-icon">
+                        <i class="fas fa-flag-usa"></i>
+                    </div>
+                    <h3 class="language-option-title" id="english-title">English</h3>
+                    <p class="language-option-desc" id="english-desc">Learn the most spoken language in the world with fun interactive lessons.</p>
+                    <button class="start-button" id="start-english">Start Learning</button>
+                </div>
+                <div class="language-option" id="spanish-option">
+                    <div class="language-option-icon spanish-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3 class="language-option-title" id="spanish-title">Spanish</h3>
+                    <p class="language-option-desc" id="spanish-desc">Discover one of the most beautiful and spoken languages in the world.</p>
+                    <button class="start-button" id="start-spanish">Start Learning</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de módulos educativos -->
+        <section class="modules-section">
+            <h2 class="section-title" id="modules-title">Learning Path</h2>
+            <p class="welcome-subtitle" id="modules-subtitle" style="text-align: center; margin-bottom: 30px;">Explore our interactive modules and track your progress as you learn.</p>
+            
+            <div class="modules-container" id="modules-container">
+                <!-- Los módulos se generarán dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Contenedor para contenido de módulo -->
+        <div id="module-content" class="module-content-container"></div>
+
+        <!-- Footer -->
+        <footer>
+            <p id="footer-text">© 2023 IdiomFun - Interactive Language Learning Platform. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Datos de la aplicación en ambos idiomas
+        const appData = {
+            en: {
+                welcomeTitle: "Welcome to IdiomFun!",
+                welcomeSubtitle: "Learn English and Spanish in a fun, interactive and animated way. Choose the language you want to learn and start your educational journey today!",
+                englishTitle: "English",
+                englishDesc: "Learn the most spoken language in the world with fun interactive lessons.",
+                spanishTitle: "Spanish",
+                spanishDesc: "Discover one of the most beautiful and spoken languages in the world.",
+                startEnglish: "Start Learning",
+                startSpanish: "Start Learning",
+                modulesTitle: "Learning Path",
+                modulesSubtitle: "Explore our interactive modules and track your progress as you learn.",
+                footerText: "© 2023 IdiomFun - Interactive Language Learning Platform. All rights reserved.",
+                langEn: "EN",
+                langEs: "ES",
+                modules: [
+                    {
+                        id: 1,
+                        title: "Alphabet",
+                        description: "Learn the letters and their pronunciation in English.",
+                        icon: "fas fa-font",
+                        status: "completed",
+                        progress: 100,
+                        type: "alphabet"
+                    },
+                    {
+                        id: 2,
+                        title: "Numbers",
+                        description: "Learn to count from 1 to 100 and beyond.",
+                        icon: "fas fa-sort-numeric-up",
+                        status: "completed",
+                        progress: 100,
+                        type: "numbers"
+                    },
+                    {
+                        id: 3,
+                        title: "Greetings",
+                        description: "Learn how to greet and say goodbye in different situations.",
+                        icon: "fas fa-handshake",
+                        status: "in-progress",
+                        progress: 65,
+                        type: "greetings"
+                    },
+                    {
+                        id: 4,
+                        title: "Verb To Be",
+                        description: "Master the most important verb in English.",
+                        icon: "fas fa-infinity",
+                        status: "in-progress",
+                        progress: 40,
+                        type: "verb-to-be"
+                    },
+                    {
+                        id: 5,
+                        title: "Days & Months",
+                        description: "Learn the days of the week and months of the year.",
+                        icon: "fas fa-calendar-alt",
+                        status: "not-started",
+                        progress: 0,
+                        type: "days-months"
+                    },
+                    {
+                        id: 6,
+                        title: "Essential Verbs",
+                        description: "Learn the most common verbs for daily communication.",
+                        icon: "fas fa-running",
+                        status: "not-started",
+                        progress: 0,
+                        type: "verbs"
+                    },
+                    {
+                        id: 7,
+                        title: "Introductions",
+                        description: "Learn how to introduce yourself and others.",
+                        icon: "fas fa-user-friends",
+                        status: "not-started",
+                        progress: 0,
+                        type: "introductions"
+                    },
+                    {
+                        id: 8,
+                        title: "Complete the Word",
+                        description: "Interactive game to complete missing letters in words.",
+                        icon: "fas fa-spell-check",
+                        status: "not-started",
+                        progress: 0,
+                        type: "complete-word"
+                    },
+                    {
+                        id: 9,
+                        title: "Write the Word",
+                        description: "Practice writing words correctly from audio or images.",
+                        icon: "fas fa-keyboard",
+                        status: "not-started",
+                        progress: 0,
+                        type: "write-word"
+                    }
+                ],
+                moduleButton: "Start",
+                moduleCompleted: "Completed",
+                moduleInProgress: "In Progress",
+                moduleNotStarted: "Not Started"
+            },
+            es: {
+                welcomeTitle: "¡Bienvenido a IdiomFun!",
+                welcomeSubtitle: "Aprende inglés y español de forma divertida, interactiva y animada. ¡Elige el idioma que quieres aprender y comienza tu viaje educativo hoy!",
+                englishTitle: "Inglés",
+                englishDesc: "Aprende el idioma más hablado del mundo con lecciones interactivas y divertidas.",
+                spanishTitle: "Español",
+                spanishDesc: "Descubre uno de los idiomas más bellos y hablados del mundo.",
+                startEnglish: "Comenzar a Aprender",
+                startSpanish: "Comenzar a Aprender",
+                modulesTitle: "Ruta Educativa",
+                modulesSubtitle: "Explora nuestros módulos interactivos y sigue tu progreso mientras aprendes.",
+                footerText: "© 2023 IdiomFun - Plataforma Interactiva de Aprendizaje de Idiomas. Todos los derechos reservados.",
+                langEn: "ING",
+                langEs: "ESP",
+                modules: [
+                    {
+                        id: 1,
+                        title: "Alfabeto",
+                        description: "Aprende las letras y su pronunciación en inglés.",
+                        icon: "fas fa-font",
+                        status: "completed",
+                        progress: 100,
+                        type: "alphabet"
+                    },
+                    {
+                        id: 2,
+                        title: "Números",
+                        description: "Aprende a contar del 1 al 100 y más allá.",
+                        icon: "fas fa-sort-numeric-up",
+                        status: "completed",
+                        progress: 100,
+                        type: "numbers"
+                    },
+                    {
+                        id: 3,
+                        title: "Saludos",
+                        description: "Aprende a saludar y despedirse en diferentes situaciones.",
+                        icon: "fas fa-handshake",
+                        status: "in-progress",
+                        progress: 65,
+                        type: "greetings"
+                    },
+                    {
+                        id: 4,
+                        title: "Verbo To Be",
+                        description: "Domina el verbo más importante en inglés.",
+                        icon: "fas fa-infinity",
+                        status: "in-progress",
+                        progress: 40,
+                        type: "verb-to-be"
+                    },
+                    {
+                        id: 5,
+                        title: "Días y Meses",
+                        description: "Aprende los días de la semana y meses del año.",
+                        icon: "fas fa-calendar-alt",
+                        status: "not-started",
+                        progress: 0,
+                        type: "days-months"
+                    },
+                    {
+                        id: 6,
+                        title: "Verbos Esenciales",
+                        description: "Aprende los verbos más comunes para la comunicación diaria.",
+                        icon: "fas fa-running",
+                        status: "not-started",
+                        progress: 0,
+                        type: "verbs"
+                    },
+                    {
+                        id: 7,
+                        title: "Presentaciones",
+                        description: "Aprende a presentarte a ti mismo y a otros.",
+                        icon: "fas fa-user-friends",
+                        status: "not-started",
+                        progress: 0,
+                        type: "introductions"
+                    },
+                    {
+                        id: 8,
+                        title: "Completa la Palabra",
+                        description: "Juego interactivo para completar letras faltantes en palabras.",
+                        icon: "fas fa-spell-check",
+                        status: "not-started",
+                        progress: 0,
+                        type: "complete-word"
+                    },
+                    {
+                        id: 9,
+                        title: "Escribe la Palabra",
+                        description: "Practica escribiendo palabras correctamente a partir de audio o imágenes.",
+                        icon: "fas fa-keyboard",
+                        status: "not-started",
+                        progress: 0,
+                        type: "write-word"
+                    }
+                ],
+                moduleButton: "Comenzar",
+                moduleCompleted: "Completado",
+                moduleInProgress: "En Progreso",
+                moduleNotStarted: "No Iniciado"
+            }
+        };
+
+        // Datos de aprendizaje para cada idioma
+        const learningData = {
+            english: {
+                alphabet: [
+                    { letter: "A", pronunciation: "ei" },
+                    { letter: "B", pronunciation: "bi" },
+                    { letter: "C", pronunciation: "si" },
+                    { letter: "D", pronunciation: "di" },
+                    { letter: "E", pronunciation: "i" },
+                    { letter: "F", pronunciation: "ef" },
+                    { letter: "G", pronunciation: "yi" },
+                    { letter: "H", pronunciation: "eich" },
+                    { letter: "I", pronunciation: "ai" },
+                    { letter: "J", pronunciation: "yei" },
+                    { letter: "K", pronunciation: "kei" },
+                    { letter: "L", pronunciation: "el" },
+                    { letter: "M", pronunciation: "em" },
+                    { letter: "N", pronunciation: "en" },
+                    { letter: "O", pronunciation: "ou" },
+                    { letter: "P", pronunciation: "pi" },
+                    { letter: "Q", pronunciation: "kiu" },
+                    { letter: "R", pronunciation: "ar" },
+                    { letter: "S", pronunciation: "es" },
+                    { letter: "T", pronunciation: "ti" },
+                    { letter: "U", pronunciation: "iu" },
+                    { letter: "V", pronunciation: "vi" },
+                    { letter: "W", pronunciation: "dobliu" },
+                    { letter: "X", pronunciation: "ex" },
+                    { letter: "Y", pronunciation: "uai" },
+                    { letter: "Z", pronunciation: "zi" }
+                ],
+                numbers: [
+                    { number: "1", word: "one" },
+                    { number: "2", word: "two" },
+                    { number: "3", word: "three" },
+                    { number: "4", word: "four" },
+                    { number: "5", word: "five" },
+                    { number: "6", word: "six" },
+                    { number: "7", word: "seven" },
+                    { number: "8", word: "eight" },
+                    { number: "9", word: "nine" },
+                    { number: "10", word: "ten" }
+                ],
+                greetings: [
+                    { phrase: "Hello", translation: "Hola" },
+                    { phrase: "Good morning", translation: "Buenos días" },
+                    { phrase: "Good afternoon", translation: "Buenas tardes" },
+                    { phrase: "Good evening", translation: "Buenas noches" },
+                    { phrase: "Goodbye", translation: "Adiós" },
+                    { phrase: "See you later", translation: "Hasta luego" },
+                    { phrase: "How are you?", translation: "¿Cómo estás?" },
+                    { phrase: "I'm fine, thanks", translation: "Estoy bien, gracias" },
+                    { phrase: "Nice to meet you", translation: "Encantado de conocerte" },
+                    { phrase: "What's your name?", translation: "¿Cómo te llamas?" },
+                    { phrase: "My name is...", translation: "Mi nombre es..." },
+                    { phrase: "Please", translation: "Por favor" },
+                    { phrase: "Thank you", translation: "Gracias" },
+                    { phrase: "You're welcome", translation: "De nada" },
+                    { phrase: "Excuse me", translation: "Disculpa" }
+                ],
+                days: [
+                    { day: "Monday", translation: "Lunes" },
+                    { day: "Tuesday", translation: "Martes" },
+                    { day: "Wednesday", translation: "Miércoles" },
+                    { day: "Thursday", translation: "Jueves" },
+                    { day: "Friday", translation: "Viernes" },
+                    { day: "Saturday", translation: "Sábado" },
+                    { day: "Sunday", translation: "Domingo" }
+                ],
+                months: [
+                    { month: "January", translation: "Enero" },
+                    { month: "February", translation: "Febrero" },
+                    { month: "March", translation: "Marzo" },
+                    { month: "April", translation: "Abril" },
+                    { month: "May", translation: "Mayo" },
+                    { month: "June", translation: "Junio" },
+                    { month: "July", translation: "Julio" },
+                    { month: "August", translation: "Agosto" },
+                    { month: "September", translation: "Septiembre" },
+                    { month: "October", translation: "Octubre" },
+                    { month: "November", translation: "Noviembre" },
+                    { month: "December", translation: "Diciembre" }
+                ],
+                verbs: [
+                    { verb: "to be", translation: "ser/estar", example: "I am happy" },
+                    { verb: "to have", translation: "tener", example: "I have a book" },
+                    { verb: "to do", translation: "hacer", example: "I do homework" },
+                    { verb: "to go", translation: "ir", example: "I go to school" },
+                    { verb: "to eat", translation: "comer", example: "I eat breakfast" },
+                    { verb: "to drink", translation: "beber", example: "I drink water" },
+                    { verb: "to sleep", translation: "dormir", example: "I sleep well" },
+                    { verb: "to speak", translation: "hablar", example: "I speak English" },
+                    { verb: "to understand", translation: "entender", example: "I understand you" },
+                    { verb: "to learn", translation: "aprender", example: "I learn Spanish" }
+                ],
+                introductions: [
+                    { phrase: "My name is...", translation: "Mi nombre es..." },
+                    { phrase: "I am from...", translation: "Soy de..." },
+                    { phrase: "I am... years old", translation: "Tengo... años" },
+                    { phrase: "I live in...", translation: "Vivo en..." },
+                    { phrase: "I work as a...", translation: "Trabajo como..." },
+                    { phrase: "I study...", translation: "Estudio..." },
+                    { phrase: "My hobbies are...", translation: "Mis pasatiempos son..." },
+                    { phrase: "Nice to meet you", translation: "Encantado de conocerte" },
+                    { phrase: "What about you?", translation: "¿Y tú?" }
+                ],
+                wordsForGames: [
+                    { word: "house", hint: "A place where people live", missingLetters: 2 },
+                    { word: "school", hint: "A place where students learn", missingLetters: 2 },
+                    { word: "family", hint: "Parents and children", missingLetters: 2 },
+                    { word: "friend", hint: "A person you like and trust", missingLetters: 2 },
+                    { word: "water", hint: "Clear liquid we drink", missingLetters: 2 },
+                    { word: "apple", hint: "Red or green fruit", missingLetters: 2 },
+                    { word: "table", hint: "Furniture with a flat top", missingLetters: 2 },
+                    { word: "chair", hint: "Furniture to sit on", missingLetters: 2 },
+                    { word: "book", hint: "You read it", missingLetters: 1 },
+                    { word: "pen", hint: "You write with it", missingLetters: 1 }
+                ]
+            },
+            spanish: {
+                alphabet: [
+                    { letter: "A", pronunciation: "a" },
+                    { letter: "B", pronunciation: "be" },
+                    { letter: "C", pronunciation: "ce" },
+                    { letter: "D", pronunciation: "de" },
+                    { letter: "E", pronunciation: "e" },
+                    { letter: "F", pronunciation: "efe" },
+                    { letter: "G", pronunciation: "ge" },
+                    { letter: "H", pronunciation: "hache" },
+                    { letter: "I", pronunciation: "i" },
+                    { letter: "J", pronunciation: "jota" },
+                    { letter: "K", pronunciation: "ka" },
+                    { letter: "L", pronunciation: "ele" },
+                    { letter: "M", pronunciation: "eme" },
+                    { letter: "N", pronunciation: "ene" },
+                    { letter: "Ñ", pronunciation: "eñe" },
+                    { letter: "O", pronunciation: "o" },
+                    { letter: "P", pronunciation: "pe" },
+                    { letter: "Q", pronunciation: "cu" },
+                    { letter: "R", pronunciation: "erre" },
+                    { letter: "S", pronunciation: "ese" },
+                    { letter: "T", pronunciation: "te" },
+                    { letter: "U", pronunciation: "u" },
+                    { letter: "V", pronunciation: "uve" },
+                    { letter: "W", pronunciation: "doble u" },
+                    { letter: "X", pronunciation: "equis" },
+                    { letter: "Y", pronunciation: "ye" },
+                    { letter: "Z", pronunciation: "zeta" }
+                ],
+                numbers: [
+                    { number: "1", word: "uno" },
+                    { number: "2", word: "dos" },
+                    { number: "3", word: "tres" },
+                    { number: "4", word: "cuatro" },
+                    { number: "5", word: "cinco" },
+                    { number: "6", word: "seis" },
+                    { number: "7", word: "siete" },
+                    { number: "8", word: "ocho" },
+                    { number: "9", word: "nueve" },
+                    { number: "10", word: "diez" }
+                ],
+                greetings: [
+                    { phrase: "Hola", translation: "Hello" },
+                    { phrase: "Buenos días", translation: "Good morning" },
+                    { phrase: "Buenas tardes", translation: "Good afternoon" },
+                    { phrase: "Buenas noches", translation: "Good evening" },
+                    { phrase: "Adiós", translation: "Goodbye" },
+                    { phrase: "Hasta luego", translation: "See you later" },
+                    { phrase: "¿Cómo estás?", translation: "How are you?" },
+                    { phrase: "Estoy bien, gracias", translation: "I'm fine, thanks" },
+                    { phrase: "Encantado de conocerte", translation: "Nice to meet you" },
+                    { phrase: "¿Cómo te llamas?", translation: "What's your name?" },
+                    { phrase: "Me llamo...", translation: "My name is..." },
+                    { phrase: "Por favor", translation: "Please" },
+                    { phrase: "Gracias", translation: "Thank you" },
+                    { phrase: "De nada", translation: "You're welcome" },
+                    { phrase: "Disculpa", translation: "Excuse me" }
+                ],
+                days: [
+                    { day: "Lunes", translation: "Monday" },
+                    { day: "Martes", translation: "Tuesday" },
+                    { day: "Miércoles", translation: "Wednesday" },
+                    { day: "Jueves", translation: "Thursday" },
+                    { day: "Viernes", translation: "Friday" },
+                    { day: "Sábado", translation: "Saturday" },
+                    { day: "Domingo", translation: "Sunday" }
+                ],
+                months: [
+                    { month: "Enero", translation: "January" },
+                    { month: "Febrero", translation: "February" },
+                    { month: "Marzo", translation: "March" },
+                    { month: "Abril", translation: "April" },
+                    { month: "Mayo", translation: "May" },
+                    { month: "Junio", translation: "June" },
+                    { month: "Julio", translation: "July" },
+                    { month: "Agosto", translation: "August" },
+                    { month: "Septiembre", translation: "September" },
+                    { month: "Octubre", translation: "October" },
+                    { month: "Noviembre", translation: "November" },
+                    { month: "Diciembre", translation: "December" }
+                ],
+                verbs: [
+                    { verb: "ser/estar", translation: "to be", example: "Yo soy feliz" },
+                    { verb: "tener", translation: "to have", example: "Yo tengo un libro" },
+                    { verb: "hacer", translation: "to do", example: "Yo hago la tarea" },
+                    { verb: "ir", translation: "to go", example: "Yo voy a la escuela" },
+                    { verb: "comer", translation: "to eat", example: "Yo como el desayuno" },
+                    { verb: "beber", translation: "to drink", example: "Yo bebo agua" },
+                    { verb: "dormir", translation: "to sleep", example: "Yo duermo bien" },
+                    { verb: "hablar", translation: "to speak", example: "Yo hablo inglés" },
+                    { verb: "entender", translation: "to understand", example: "Yo te entiendo" },
+                    { verb: "aprender", translation: "to learn", example: "Yo aprendo español" }
+                ],
+                introductions: [
+                    { phrase: "Me llamo...", translation: "My name is..." },
+                    { phrase: "Soy de...", translation: "I am from..." },
+                    { phrase: "Tengo... años", translation: "I am... years old" },
+                    { phrase: "Vivo en...", translation: "I live in..." },
+                    { phrase: "Trabajo como...", translation: "I work as a..." },
+                    { phrase: "Estudio...", translation: "I study..." },
+                    { phrase: "Mis pasatiempos son...", translation: "My hobbies are..." },
+                    { phrase: "Encantado de conocerte", translation: "Nice to meet you" },
+                    { phrase: "¿Y tú?", translation: "What about you?" }
+                ],
+                wordsForGames: [
+                    { word: "casa", hint: "Un lugar donde vive la gente", missingLetters: 1 },
+                    { word: "escuela", hint: "Un lugar donde los estudiantes aprenden", missingLetters: 2 },
+                    { word: "familia", hint: "Padres e hijos", missingLetters: 2 },
+                    { word: "amigo", hint: "Una persona que te gusta y en quien confías", missingLetters: 2 },
+                    { word: "agua", hint: "Líquido claro que bebemos", missingLetters: 2 },
+                    { word: "manzana", hint: "Fruta roja o verde", missingLetters: 3 },
+                    { word: "mesa", hint: "Mueble con una superficie plana", missingLetters: 1 },
+                    { word: "silla", hint: "Mueble para sentarse", missingLetters: 2 },
+                    { word: "libro", hint: "Lo lees", missingLetters: 2 },
+                    { word: "pluma", hint: "Escribes con ella", missingLetters: 2 }
+                ]
+            }
+        };
+
+        // Estado actual de la aplicación
+        let currentLanguage = 'en';
+        let selectedLanguageToLearn = 'english';
+        let currentModuleId = null;
+        let currentGameData = null;
+        let correctAnswers = 0;
+        let totalQuestions = 0;
+        let currentCompleteWordGame = null;
+        let currentWriteWordGame = null;
+
+        // Elementos del DOM
+        const languageToggle = document.getElementById('language-toggle');
+        const welcomeTitle = document.getElementById('welcome-title');
+        const welcomeSubtitle = document.getElementById('welcome-subtitle');
+        const englishTitle = document.getElementById('english-title');
+        const englishDesc = document.getElementById('english-desc');
+        const spanishTitle = document.getElementById('spanish-title');
+        const spanishDesc = document.getElementById('spanish-desc');
+        const startEnglishBtn = document.getElementById('start-english');
+        const startSpanishBtn = document.getElementById('start-spanish');
+        const modulesTitle = document.getElementById('modules-title');
+        const modulesSubtitle = document.getElementById('modules-subtitle');
+        const footerText = document.getElementById('footer-text');
+        const langEnText = document.getElementById('lang-en');
+        const langEsText = document.getElementById('lang-es');
+        const modulesContainer = document.getElementById('modules-container');
+        const englishOption = document.getElementById('english-option');
+        const spanishOption = document.getElementById('spanish-option');
+        const moduleContentContainer = document.getElementById('module-content');
+
+        // Cambiar idioma de la aplicación
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            const data = appData[lang];
+            
+            // Actualizar textos estáticos
+            welcomeTitle.textContent = data.welcomeTitle;
+            welcomeSubtitle.textContent = data.welcomeSubtitle;
+            englishTitle.textContent = data.englishTitle;
+            englishDesc.textContent = data.englishDesc;
+            spanishTitle.textContent = data.spanishTitle;
+            spanishDesc.textContent = data.spanishDesc;
+            startEnglishBtn.textContent = data.startEnglish;
+            startSpanishBtn.textContent = data.startSpanish;
+            modulesTitle.textContent = data.modulesTitle;
+            modulesSubtitle.textContent = data.modulesSubtitle;
+            footerText.textContent = data.footerText;
+            langEnText.textContent = data.langEn;
+            langEsText.textContent = data.langEs;
+            
+            // Actualizar módulos
+            renderModules();
+            
+            // Actualizar estado del toggle
+            languageToggle.checked = (lang === 'es');
+            
+            // Efecto visual al cambiar idioma
+            document.body.style.opacity = 0.8;
+            setTimeout(() => {
+                document.body.style.opacity = 1;
+            }, 300);
+        }
+
+        // Renderizar módulos
+        function renderModules() {
+            const data = appData[currentLanguage];
+            modulesContainer.innerHTML = '';
+            
+            data.modules.forEach(module => {
+                const moduleCard = document.createElement('div');
+                moduleCard.className = `module-card ${module.status}`;
+                moduleCard.dataset.id = module.id;
+                moduleCard.dataset.type = module.type;
+                
+                // Determinar texto del estado según el idioma
+                let statusText = '';
+                if (module.status === 'completed') {
+                    statusText = data.moduleCompleted;
+                } else if (module.status === 'in-progress') {
+                    statusText = data.moduleInProgress;
+                } else {
+                    statusText = data.moduleNotStarted;
+                }
+                
+                moduleCard.innerHTML = `
+                    <div class="module-header">
+                        <div class="module-icon">
+                            <i class="${module.icon}"></i>
+                        </div>
+                        <span class="module-status ${module.status}">${statusText}</span>
+                    </div>
+                    <h3 class="module-title">${module.title}</h3>
+                    <p class="module-desc">${module.description}</p>
+                    <div class="module-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${module.progress}%"></div>
+                        </div>
+                        <div class="progress-text">${module.progress}%</div>
+                    </div>
+                    <div class="module-footer">
+                        <button class="module-button">${data.moduleButton}</button>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                `;
+                
+                // Añadir animación de entrada para cada módulo
+                moduleCard.style.opacity = '0';
+                moduleCard.style.transform = 'translateY(20px)';
+                
+                modulesContainer.appendChild(moduleCard);
+                
+                // Animación de entrada escalonada
+                setTimeout(() => {
+                    moduleCard.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    moduleCard.style.opacity = '1';
+                    moduleCard.style.transform = 'translateY(0)';
+                }, module.id * 100);
+                
+                // Añadir evento click al módulo
+                moduleCard.addEventListener('click', () => {
+                    openModule(module.id, module.type, module.title);
+                });
+                
+                // Añadir evento click al botón del módulo
+                const moduleButton = moduleCard.querySelector('.module-button');
+                moduleButton.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openModule(module.id, module.type, module.title);
+                });
+            });
+        }
+
+        // Abrir módulo
+        function openModule(id, type, title) {
+            currentModuleId = id;
+            
+            // Obtener datos del módulo según el idioma seleccionado
+            const moduleData = learningData[selectedLanguageToLearn];
+            const appModuleData = appData[currentLanguage].modules.find(m => m.id === id);
+            
+            // Mostrar el contenedor de contenido del módulo
+            moduleContentContainer.style.display = 'block';
+            
+            // Desplazarse al contenido del módulo
+            moduleContentContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Efecto visual
+            moduleContentContainer.style.animation = 'fadeIn 0.5s ease-out';
+            
+            // Mostrar contenido según el tipo de módulo
+            let content = '';
+            
+            if (type === 'alphabet') {
+                content = generateAlphabetContent(title, moduleData.alphabet);
+            } else if (type === 'numbers') {
+                content = generateNumbersContent(title, moduleData.numbers);
+            } else if (type === 'greetings') {
+                content = generateGreetingsContent(title, moduleData.greetings);
+            } else if (type === 'days-months') {
+                content = generateDaysMonthsContent(title, moduleData.days, moduleData.months);
+            } else if (type === 'verbs') {
+                content = generateVerbsContent(title, moduleData.verbs);
+            } else if (type === 'introductions') {
+                content = generateIntroductionsContent(title, moduleData.introductions);
+            } else if (type === 'complete-word') {
+                content = generateCompleteWordContent(title, moduleData.wordsForGames);
+            } else if (type === 'write-word') {
+                content = generateWriteWordContent(title, moduleData.wordsForGames);
+            } else if (type === 'verb-to-be') {
+                content = generateVerbToBeContent(title);
+            } else {
+                content = generateGenericContent(title, type);
+            }
+            
+            moduleContentContainer.innerHTML = `
+                <div class="module-content-header">
+                    <h2 class="module-content-title">
+                        <i class="${appModuleData.icon}"></i>
+                        ${title}
+                    </h2>
+                    <button class="close-module">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                ${content}
+            `;
+            
+            // Añadir evento al botón de cerrar
+            const closeButton = moduleContentContainer.querySelector('.close-module');
+            closeButton.addEventListener('click', closeModule);
+            
+            // Inicializar juegos si corresponde
+            if (type === 'alphabet' || type === 'numbers' || type === 'greetings' || 
+                type === 'days-months' || type === 'verbs' || type === 'introductions') {
+                initializeGame(type, moduleData);
+            } else if (type === 'complete-word') {
+                initializeCompleteWordGame(moduleData.wordsForGames);
+            } else if (type === 'write-word') {
+                initializeWriteWordGame(moduleData.wordsForGames);
+            }
+        }
+
+        // Cerrar módulo
+        function closeModule() {
+            moduleContentContainer.style.animation = 'fadeOut 0.5s ease-out';
+            setTimeout(() => {
+                moduleContentContainer.style.display = 'none';
+            }, 300);
+        }
+
+        // Generar contenido para el alfabeto
+        function generateAlphabetContent(title, alphabetData) {
+            let alphabetHTML = '<div class="alphabet-container">';
+            
+            alphabetData.forEach(item => {
+                alphabetHTML += `
+                    <div class="letter-card">
+                        ${item.letter}
+                        <div class="pronunciation">${item.pronunciation}</div>
+                    </div>
+                `;
+            });
+            
+            alphabetHTML += '</div>';
+            
+            // Añadir juego de adivinar
+            alphabetHTML += `
+                <div class="game-container">
+                    <h3 class="game-title">${currentLanguage === 'en' ? 'Guess the Letter' : 'Adivina la Letra'}</h3>
+                    <p>${currentLanguage === 'en' ? 'Click "Random Letter" to get a random letter. Then select the correct pronunciation.' : 'Haz clic en "Letra Aleatoria" para obtener una letra al azar. Luego selecciona la pronunciación correcta.'}</p>
+                    
+                    <div class="game-question" id="game-question">?</div>
+                    
+                    <div class="game-options" id="game-options">
+                        <div class="game-option">${currentLanguage === 'en' ? 'Waiting for letter...' : 'Esperando letra...'}</div>
+                    </div>
+                    
+                    <div class="game-feedback" id="game-feedback"></div>
+                    
+                    <div class="game-buttons">
+                        <button class="game-button" id="random-letter">${currentLanguage === 'en' ? 'Random Letter' : 'Letra Aleatoria'}</button>
+                        <button class="game-button secondary" id="reset-game">${currentLanguage === 'en' ? 'Reset Game' : 'Reiniciar Juego'}</button>
+                    </div>
+                    
+                    <div class="score-container">
+                        ${currentLanguage === 'en' ? 'Correct:' : 'Correctas:'} <span id="correct-count">0</span> / <span id="total-count">0</span>
+                    </div>
+                </div>
+            `;
+            
+            return alphabetHTML;
+        }
+
+        // Generar contenido para números
+        function generateNumbersContent(title, numbersData) {
+            let numbersHTML = '<div class="numbers-container">';
+            
+            numbersData.forEach(item => {
+                numbersHTML += `
+                    <div class="number-card">
+                        ${item.number}
+                        <div class="pronunciation">${item.word}</div>
+                    </div>
+                `;
+            });
+            
+            numbersHTML += '</div>';
+            
+            // Añadir juego de adivinar
+            numbersHTML += `
+                <div class="game-container">
+                    <h3 class="game-title">${currentLanguage === 'en' ? 'Guess the Number' : 'Adivina el Número'}</h3>
+                    <p>${currentLanguage === 'en' ? 'Click "Random Number" to get a random number. Then select the correct word.' : 'Haz clic en "Número Aleatorio" para obtener un número al azar. Luego selecciona la palabra correcta.'}</p>
+                    
+                    <div class="game-question" id="game-question">?</div>
+                    
+                    <div class="game-options" id="game-options">
+                        <div class="game-option">${currentLanguage === 'en' ? 'Waiting for number...' : 'Esperando número...'}</div>
+                    </div>
+                    
+                    <div class="game-feedback" id="game-feedback"></div>
+                    
+                    <div class="game-buttons">
+                        <button class="game-button" id="random-number">${currentLanguage === 'en' ? 'Random Number' : 'Número Aleatorio'}</button>
+                        <button class="game-button secondary" id="reset-game">${currentLanguage === 'en' ? 'Reset Game' : 'Reiniciar Juego'}</button>
+                    </div>
+                    
+                    <div class="score-container">
+                        ${currentLanguage === 'en' ? 'Correct:' : 'Correctas:'} <span id="correct-count">0</span> / <span id="total-count">0</span>
+                    </div>
+                </div>
+            `;
+            
+            return numbersHTML;
+        }
+
+        // Generar contenido para saludos - MEJORADO
+        function generateGreetingsContent(title, greetingsData) {
+            let greetingsHTML = '<div class="greetings-container">';
+            
+            greetingsData.forEach(item => {
+                greetingsHTML += `
+                    <div class="greeting-card">
+                        ${item.phrase}
+                        <div class="pronunciation">${item.translation}</div>
+                    </div>
+                `;
+            });
+            
+            greetingsHTML += '</div>';
+            
+            // Añadir juego de adivinar
+            greetingsHTML += `
+                <div class="game-container">
+                    <h3 class="game-title">${currentLanguage === 'en' ? 'Match the Greeting' : 'Relaciona el Saludo'}</h3>
+                    <p>${currentLanguage === 'en' ? 'Click "Random Greeting" to get a random phrase. Then select the correct translation.' : 'Haz clic en "Saludo Aleatorio" para obtener una frase al azar. Luego selecciona la traducción correcta.'}</p>
+                    
+                    <div class="game-question" id="game-question">?</div>
+                    
+                    <div class="game-options" id="game-options">
+                        <div class="game-option">${currentLanguage === 'en' ? 'Waiting for phrase...' : 'Esperando frase...'}</div>
+                    </div>
+                    
+                    <div class="game-feedback" id="game-feedback"></div>
+                    
+                    <div class="game-buttons">
+                        <button class="game-button" id="random-greeting">${currentLanguage === 'en' ? 'Random Greeting' : 'Saludo Aleatorio'}</button>
+                        <button class="game-button secondary" id="reset-game">${currentLanguage === 'en' ? 'Reset Game' : 'Reiniciar Juego'}</button>
+                    </div>
+                    
+                    <div class="score-container">
+                        ${currentLanguage === 'en' ? 'Correct:' : 'Correctas:'} <span id="correct-count">0</span> / <span id="total-count">0</span>
+                    </div>
+                </div>
+            `;
+            
+            return greetingsHTML;
+        }
+
+        // Generar contenido para días y meses
+        function generateDaysMonthsContent(title, daysData, monthsData) {
+            let daysMonthsHTML = `
+                <h3 style="color: var(--primary-dark); margin-bottom: 20px;">${currentLanguage === 'en' ? 'Days of the Week' : 'Días de la Semana'}</h3>
+                <div class="days-container">
+            `;
+            
+            daysData.forEach(item => {
+                daysMonthsHTML += `
+                    <div class="day-card">
+                        ${item.day}
+                        <div class="pronunciation">${item.translation}</div>
+                    </div>
+                `;
+            });
+            
+            daysMonthsHTML += `
+                </div>
+                <h3 style="color: var(--primary-dark); margin-bottom: 20px; margin-top: 40px;">${currentLanguage === 'en' ? 'Months of the Year' : 'Meses del Año'}</h3>
+                <div class="months-container">
+            `;
+            
+            monthsData.forEach(item => {
+                daysMonthsHTML += `
+                    <div class="month-card">
+                        ${item.month}
+                        <div class="pronunciation">${item.translation}</div>
+                    </div>
+                `;
+            });
+            
+            daysMonthsHTML += '</div>';
+            
+            // Añadir juego de adivinar
+            daysMonthsHTML += `
+                <div class="game-container">
+                    <h3 class="game-title">${currentLanguage === 'en' ? 'Match the Day/Month' : 'Relaciona el Día/Mes'}</h3>
+                    <p>${currentLanguage === 'en' ? 'Click "Random Day/Month" to get a random day or month. Then select the correct translation.' : 'Haz clic en "Día/Mes Aleatorio" para obtener un día o mes al azar. Luego selecciona la traducción correcta.'}</p>
+                    
+                    <div class="game-question" id="game-question">?</div>
+                    
+                    <div class="game-options" id="game-options">
+                        <div class="game-option">${currentLanguage === 'en' ? 'Waiting for day/month...' : 'Esperando día/mes...'}</div>
+                    </div>
+                    
+                    <div class="game-feedback" id="game-feedback"></div>
+                    
+                    <div class="game-buttons">
+                        <button class="game-button" id="random-day-month">${currentLanguage === 'en' ? 'Random Day/Month' : 'Día/Mes Aleatorio'}</button>
+                        <button class="game-button secondary" id="reset-game">${currentLanguage === 'en' ? 'Reset Game' : 'Reiniciar Juego'}</button>
+                    </div>
+                    
+                    <div class="score-container">
+                        ${currentLanguage === 'en' ? 'Correct:' : 'Correctas:'} <span id="correct-count">0</span> / <span id="total-count">0</span>
+                    </div>
+                </div>
+            `;
+            
+            return daysMonthsHTML;
+        }
+
+        // Generar contenido para verbos
+        function generateVerbsContent(title, verbsData) {
+            let verbsHTML = '<div class="verbs-container">';
+            
+            verbsData.forEach(item => {
+                verbsHTML += `
+                    <div class="verb-card">
+                        ${item.verb}
+                        <div class="verb-translation">${item.translation}</div>
+                        <div class="verb-example">${item.example}</div>
+                    </div>
+                `;
+            });
+            
+            verbsHTML += '</div>';
+            
+            // Añadir juego de adivinar
+            verbsHTML += `
+                <div class="game-container">
+                    <h3 class="game-title">${currentLanguage === 'en' ? 'Match the Verb' : 'Relaciona el Verbo'}</h3>
+                    <p>${currentLanguage === 'en' ? 'Click "Random Verb" to get a random verb. Then select the correct translation.' : 'Haz clic en "Verbo Aleatorio" para obtener un verbo al azar. Luego selecciona la traducción correcta.'}</p>
+                    
+                    <div class="game-question" id="game-question">?</div>
+                    
+                    <div class="game-options" id="game-options">
+                        <div class="game-option">${currentLanguage === 'en' ? 'Waiting for verb...' : 'Esperando verbo...'}</div>
+                    </div>
+                    
+                    <div class="game-feedback" id="game-feedback"></div>
+                    
+                    <div class="game-buttons">
+                        <button class="game-button" id="random-verb">${currentLanguage === 'en' ? 'Random Verb' : 'Verbo Aleatorio'}</button>
+                        <button class="game-button secondary" id="reset-game">${currentLanguage === 'en' ? 'Reset Game' : 'Reiniciar Juego'}</button>
+                    </div>
+                    
+                    <div class="score-container">
+                        ${currentLanguage === 'en' ? 'Correct:' : 'Correctas:'} <span id="correct-count">0</span> / <span id="total-count">0</span>
+                    </div>
+                </div>
+            `;
+            
+            return verbsHTML;
+        }
+
+        // Generar contenido para presentaciones
+        function generateIntroductionsContent(title, introductionsData) {
+            let introductionsHTML = '<div class="presentation-phrases">';
+            
+            introductionsData.forEach(item => {
+                introductionsHTML += `
+                    <div class="phrase-card">
+                        ${item.phrase}
+                        <div class="phrase-translation">${item.translation}</div>
+                    </div>
+                `;
+            });
+            
+            introductionsHTML += '</div>';
+            
+            // Añadir juego de adivinar
+            introductionsHTML += `
+                <div class="game-container">
+                    <h3 class="game-title">${currentLanguage === 'en' ? 'Complete the Introduction' : 'Completa la Presentación'}</h3>
+                    <p>${currentLanguage === 'en' ? 'Click "Random Phrase" to get a random introduction phrase. Then select the correct translation.' : 'Haz clic en "Frase Aleatoria" para obtener una frase de presentación al azar. Luego selecciona la traducción correcta.'}</p>
+                    
+                    <div class="game-question" id="game-question">?</div>
+                    
+                    <div class="game-options" id="game-options">
+                        <div class="game-option">${currentLanguage === 'en' ? 'Waiting for phrase...' : 'Esperando frase...'}</div>
+                    </div>
+                    
+                    <div class="game-feedback" id="game-feedback"></div>
+                    
+                    <div class="game-buttons">
+                        <button class="game-button" id="random-phrase">${currentLanguage === 'en' ? 'Random Phrase' : 'Frase Aleatoria'}</button>
+                        <button class="game-button secondary" id="reset-game">${currentLanguage === 'en' ? 'Reset Game' : 'Reiniciar Juego'}</button>
+                    </div>
+                    
+                    <div class="score-container">
+                        ${currentLanguage === 'en' ? 'Correct:' : 'Correctas:'} <span id="correct-count">0</span> / <span id="total-count">0</span>
+                    </div>
+                </div>
+            `;
+            
+            return introductionsHTML;
+        }
+
+        // Generar contenido para completar la palabra
+        function generateCompleteWordContent(title, wordsData) {
+            return `
+                <div class="complete-word-container">
+                    <h3 class="complete-word-title">${currentLanguage === 'en' ? 'Complete the Word' : 'Completa la Palabra'}</h3>
+                    <p style="text-align: center; color: var(--gray); margin-bottom: 30px;">
+                        ${currentLanguage === 'en' ? 'Click on letters to complete the word. Use the hint to help you!' : 'Haz clic en las letras para completar la palabra. ¡Usa la pista para ayudarte!'}
+                    </p>
+                    
+                    <div class="word-hint" id="word-hint"></div>
+                    
+                    <div class="word-to-complete" id="word-to-complete"></div>
+                    
+                    <div class="letters-container" id="letters-container">
+                        <div class="game-option">${currentLanguage === 'en' ? 'Loading game...' : 'Cargando juego...'}</div>
+                    </div>
+                    
+                    <div class="game-feedback" id="game-feedback"></div>
+                    
+                    <div class="game-buttons">
+                        <button class="game-button" id="new-word">${currentLanguage === 'en' ? 'New Word' : 'Nueva Palabra'}</button>
+                        <button class="game-button secondary" id="reset-game">${currentLanguage === 'en' ? 'Reset Game' : 'Reiniciar Juego'}</button>
+                    </div>
+                    
+                    <div class="score-container" style="margin-top: 30px;">
+                        ${currentLanguage === 'en' ? 'Words Completed:' : 'Palabras Completadas:'} <span id="correct-count">0</span> / <span id="total-count">0</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generar contenido para escribir la palabra
+        function generateWriteWordContent(title, wordsData) {
+            return `
+                <div class="write-word-container">
+                    <h3 class="complete-word-title">${currentLanguage === 'en' ? 'Write the Word' : 'Escribe la Palabra'}</h3>
+                    <p style="text-align: center; color: var(--gray); margin-bottom: 30px;">
+                        ${currentLanguage === 'en' ? 'Look at the image or listen to the audio, then write the correct word in the input field.' : 'Mira la imagen o escucha el audio, luego escribe la palabra correcta en el campo de texto.'}
+                    </p>
+                    
+                    <div class="image-hint" id="image-hint">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    
+                    <div class="audio-hint" id="audio-hint">
+                        <button class="audio-button" id="play-audio">
+                            <i class="fas fa-volume-up"></i>
+                            ${currentLanguage === 'en' ? 'Play Audio' : 'Reproducir Audio'}
+                        </button>
+                    </div>
+                    
+                    <div class="word-hint" id="word-hint"></div>
+                    
+                    <div class="word-input-container">
+                        <input type="text" class="word-input" id="word-input" placeholder="${currentLanguage === 'en' ? 'Type the word here...' : 'Escribe la palabra aquí...'}">
+                    </div>
+                    
+                    <div class="game-feedback" id="game-feedback"></div>
+                    
+                    <div class="game-buttons">
+                        <button class="game-button" id="check-word">${currentLanguage === 'en' ? 'Check Word' : 'Verificar Palabra'}</button>
+                        <button class="game-button secondary" id="new-word-write">${currentLanguage === 'en' ? 'New Word' : 'Nueva Palabra'}</button>
+                    </div>
+                    
+                    <div class="score-container" style="margin-top: 30px;">
+                        ${currentLanguage === 'en' ? 'Correct Words:' : 'Palabras Correctas:'} <span id="correct-count">0</span> / <span id="total-count">0</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generar contenido para el verbo To Be
+        function generateVerbToBeContent(title) {
+            return `
+                <div style="text-align: center; padding: 30px;">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 20px;">${currentLanguage === 'en' ? 'Verb To Be - Conjugation' : 'Verbo To Be - Conjugación'}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                        <div style="background: linear-gradient(135deg, var(--primary-light), var(--accent-light)); padding: 20px; border-radius: 12px; color: white;">
+                            <h4>I</h4>
+                            <p style="font-size: 24px; font-weight: 800;">am</p>
+                            <p style="font-size: 14px; margin-top: 10px;">${currentLanguage === 'en' ? 'Example: I am a student.' : 'Ejemplo: Yo soy estudiante.'}</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, var(--secondary-light), var(--warning)); padding: 20px; border-radius: 12px; color: white;">
+                            <h4>You</h4>
+                            <p style="font-size: 24px; font-weight: 800;">are</p>
+                            <p style="font-size: 14px; margin-top: 10px;">${currentLanguage === 'en' ? 'Example: You are my friend.' : 'Ejemplo: Tú eres mi amigo.'}</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, var(--success), var(--accent-light)); padding: 20px; border-radius: 12px; color: white;">
+                            <h4>He/She/It</h4>
+                            <p style="font-size: 24px; font-weight: 800;">is</p>
+                            <p style="font-size: 14px; margin-top: 10px;">${currentLanguage === 'en' ? 'Example: She is a teacher.' : 'Ejemplo: Ella es profesora.'}</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); padding: 20px; border-radius: 12px; color: white;">
+                            <h4>We/They</h4>
+                            <p style="font-size: 24px; font-weight: 800;">are</p>
+                            <p style="font-size: 14px; margin-top: 10px;">${currentLanguage === 'en' ? 'Example: We are happy.' : 'Ejemplo: Nosotros somos felices.'}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-container" style="margin-top: 50px;">
+                        <h3 class="game-title">${currentLanguage === 'en' ? 'Complete the Sentence' : 'Completa la Oración'}</h3>
+                        <p>${currentLanguage === 'en' ? 'Select the correct form of the verb "to be" for each sentence.' : 'Selecciona la forma correcta del verbo "to be" para cada oración.'}</p>
+                        
+                        <div class="game-question" id="game-question">${currentLanguage === 'en' ? 'She ___ a doctor.' : 'Ella ___ doctora.'}</div>
+                        
+                        <div class="game-options" id="game-options">
+                            <div class="game-option">am</div>
+                            <div class="game-option">is</div>
+                            <div class="game-option">are</div>
+                        </div>
+                        
+                        <div class="game-feedback" id="game-feedback"></div>
+                        
+                        <div class="game-buttons">
+                            <button class="game-button" id="new-sentence">${currentLanguage === 'en' ? 'New Sentence' : 'Nueva Oración'}</button>
+                            <button class="game-button secondary" id="reset-game">${currentLanguage === 'en' ? 'Reset Game' : 'Reiniciar Juego'}</button>
+                        </div>
+                        
+                        <div class="score-container">
+                            ${currentLanguage === 'en' ? 'Correct:' : 'Correctas:'} <span id="correct-count">0</span> / <span id="total-count">0</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generar contenido genérico para otros módulos
+        function generateGenericContent(title, type) {
+            return `
+                <div style="text-align: center; padding: 40px;">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 20px;">${title}</h3>
+                    <p style="color: var(--gray); margin-bottom: 30px;">
+                        ${currentLanguage === 'en' ? 'This module is under development. More interactive content coming soon!' : 'Este módulo está en desarrollo. ¡Más contenido interactivo próximamente!'}
+                    </p>
+                    <div style="font-size: 60px; color: var(--primary); margin: 30px 0;">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Inicializar juego
+        function initializeGame(type, moduleData) {
+            correctAnswers = 0;
+            totalQuestions = 0;
+            currentGameData = null;
+            
+            // Actualizar contadores
+            updateScore();
+            
+            // Configurar botones según el tipo de juego
+            if (type === 'alphabet') {
+                const randomButton = document.getElementById('random-letter');
+                randomButton.addEventListener('click', () => {
+                    generateAlphabetGame(moduleData.alphabet);
+                });
+            } else if (type === 'numbers') {
+                const randomButton = document.getElementById('random-number');
+                randomButton.addEventListener('click', () => {
+                    generateNumbersGame(moduleData.numbers);
+                });
+            } else if (type === 'greetings') {
+                const randomButton = document.getElementById('random-greeting');
+                randomButton.addEventListener('click', () => {
+                    generateGreetingsGame(moduleData.greetings);
+                });
+            } else if (type === 'days-months') {
+                const randomButton = document.getElementById('random-day-month');
+                randomButton.addEventListener('click', () => {
+                    generateDaysMonthsGame(moduleData.days, moduleData.months);
+                });
+            } else if (type === 'verbs') {
+                const randomButton = document.getElementById('random-verb');
+                randomButton.addEventListener('click', () => {
+                    generateVerbsGame(moduleData.verbs);
+                });
+            } else if (type === 'introductions') {
+                const randomButton = document.getElementById('random-phrase');
+                randomButton.addEventListener('click', () => {
+                    generateIntroductionsGame(moduleData.introductions);
+                });
+            } else if (type === 'verb-to-be') {
+                const randomButton = document.getElementById('new-sentence');
+                randomButton.addEventListener('click', () => {
+                    generateVerbToBeGame();
+                });
+                
+                // Configurar las opciones del juego de verbos to be
+                document.querySelectorAll('.game-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        checkVerbToBeAnswer(this.textContent);
+                    });
+                });
+                
+                // Generar primera pregunta
+                generateVerbToBeGame();
+            }
+            
+            // Botón de reinicio
+            const resetButton = document.getElementById('reset-game');
+            if (resetButton) {
+                resetButton.addEventListener('click', () => {
+                    correctAnswers = 0;
+                    totalQuestions = 0;
+                    updateScore();
+                    resetGame();
+                });
+            }
+        }
+
+        // Inicializar juego de completar palabra
+        function initializeCompleteWordGame(wordsData) {
+            correctAnswers = 0;
+            totalQuestions = 0;
+            currentCompleteWordGame = null;
+            
+            updateScore();
+            
+            const newWordButton = document.getElementById('new-word');
+            newWordButton.addEventListener('click', () => {
+                generateCompleteWordGame(wordsData);
+            });
+            
+            const resetButton = document.getElementById('reset-game');
+            resetButton.addEventListener('click', () => {
+                correctAnswers = 0;
+                totalQuestions = 0;
+                updateScore();
+                generateCompleteWordGame(wordsData);
+            });
+            
+            // Generar primer juego
+            generateCompleteWordGame(wordsData);
+        }
+
+        // Inicializar juego de escribir palabra
+        function initializeWriteWordGame(wordsData) {
+            correctAnswers = 0;
+            totalQuestions = 0;
+            currentWriteWordGame = null;
+            
+            updateScore();
+            
+            const newWordButton = document.getElementById('new-word-write');
+            newWordButton.addEventListener('click', () => {
+                generateWriteWordGame(wordsData);
+            });
+            
+            const checkButton = document.getElementById('check-word');
+            checkButton.addEventListener('click', checkWriteWordAnswer);
+            
+            const playAudioButton = document.getElementById('play-audio');
+            playAudioButton.addEventListener('click', playWordAudio);
+            
+            // Permitir enviar con Enter
+            const wordInput = document.getElementById('word-input');
+            wordInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    checkWriteWordAnswer();
+                }
+            });
+            
+            // Generar primer juego
+            generateWriteWordGame(wordsData);
+        }
+
+        // Generar juego de alfabeto
+        function generateAlphabetGame(alphabetData) {
+            // Seleccionar una letra aleatoria
+            const randomIndex = Math.floor(Math.random() * alphabetData.length);
+            const correctItem = alphabetData[randomIndex];
+            
+            // Mostrar la letra
+            document.getElementById('game-question').textContent = correctItem.letter;
+            
+            // Crear opciones (la correcta y algunas incorrectas)
+            let options = [correctItem.pronunciation];
+            
+            // Añadir opciones incorrectas
+            while (options.length < 4) {
+                const randomOptionIndex = Math.floor(Math.random() * alphabetData.length);
+                const randomOption = alphabetData[randomOptionIndex].pronunciation;
+                
+                if (!options.includes(randomOption)) {
+                    options.push(randomOption);
+                }
+            }
+            
+            // Mezclar opciones
+            options = shuffleArray(options);
+            
+            // Mostrar opciones
+            const optionsContainer = document.getElementById('game-options');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'game-option';
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => {
+                    checkAnswer(option === correctItem.pronunciation, optionElement, correctItem.pronunciation);
+                });
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Guardar datos del juego actual
+            currentGameData = {
+                correctAnswer: correctItem.pronunciation,
+                type: 'alphabet'
+            };
+            
+            // Limpiar feedback anterior
+            document.getElementById('game-feedback').textContent = '';
+            document.getElementById('game-feedback').className = 'game-feedback';
+        }
+
+        // Generar juego de números
+        function generateNumbersGame(numbersData) {
+            // Seleccionar un número aleatorio
+            const randomIndex = Math.floor(Math.random() * numbersData.length);
+            const correctItem = numbersData[randomIndex];
+            
+            // Mostrar el número
+            document.getElementById('game-question').textContent = correctItem.number;
+            
+            // Crear opciones (la correcta y algunas incorrectas)
+            let options = [correctItem.word];
+            
+            // Añadir opciones incorrectas
+            while (options.length < 4) {
+                const randomOptionIndex = Math.floor(Math.random() * numbersData.length);
+                const randomOption = numbersData[randomOptionIndex].word;
+                
+                if (!options.includes(randomOption)) {
+                    options.push(randomOption);
+                }
+            }
+            
+            // Mezclar opciones
+            options = shuffleArray(options);
+            
+            // Mostrar opciones
+            const optionsContainer = document.getElementById('game-options');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'game-option';
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => {
+                    checkAnswer(option === correctItem.word, optionElement, correctItem.word);
+                });
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Guardar datos del juego actual
+            currentGameData = {
+                correctAnswer: correctItem.word,
+                type: 'numbers'
+            };
+            
+            // Limpiar feedback anterior
+            document.getElementById('game-feedback').textContent = '';
+            document.getElementById('game-feedback').className = 'game-feedback';
+        }
+
+        // Generar juego de saludos
+        function generateGreetingsGame(greetingsData) {
+            // Seleccionar un saludo aleatorio
+            const randomIndex = Math.floor(Math.random() * greetingsData.length);
+            const correctItem = greetingsData[randomIndex];
+            
+            // Mostrar la frase
+            document.getElementById('game-question').textContent = correctItem.phrase;
+            
+            // Crear opciones (la correcta y algunas incorrectas)
+            let options = [correctItem.translation];
+            
+            // Añadir opciones incorrectas
+            while (options.length < 4) {
+                const randomOptionIndex = Math.floor(Math.random() * greetingsData.length);
+                const randomOption = greetingsData[randomOptionIndex].translation;
+                
+                if (!options.includes(randomOption)) {
+                    options.push(randomOption);
+                }
+            }
+            
+            // Mezclar opciones
+            options = shuffleArray(options);
+            
+            // Mostrar opciones
+            const optionsContainer = document.getElementById('game-options');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'game-option';
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => {
+                    checkAnswer(option === correctItem.translation, optionElement, correctItem.translation);
+                });
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Guardar datos del juego actual
+            currentGameData = {
+                correctAnswer: correctItem.translation,
+                type: 'greetings'
+            };
+            
+            // Limpiar feedback anterior
+            document.getElementById('game-feedback').textContent = '';
+            document.getElementById('game-feedback').className = 'game-feedback';
+        }
+
+        // Generar juego de días y meses
+        function generateDaysMonthsGame(daysData, monthsData) {
+            // Decidir si usar días o meses (50/50)
+            const useDays = Math.random() > 0.5;
+            const dataArray = useDays ? daysData : monthsData;
+            const dataType = useDays ? 'day' : 'month';
+            
+            // Seleccionar un elemento aleatorio
+            const randomIndex = Math.floor(Math.random() * dataArray.length);
+            const correctItem = dataArray[randomIndex];
+            
+            // Mostrar el elemento
+            document.getElementById('game-question').textContent = useDays ? correctItem.day : correctItem.month;
+            
+            // Crear opciones (la correcta y algunas incorrectas)
+            let options = [correctItem.translation];
+            
+            // Añadir opciones incorrectas
+            while (options.length < 4) {
+                const randomOptionIndex = Math.floor(Math.random() * dataArray.length);
+                const randomOption = dataArray[randomOptionIndex].translation;
+                
+                if (!options.includes(randomOption)) {
+                    options.push(randomOption);
+                }
+            }
+            
+            // Mezclar opciones
+            options = shuffleArray(options);
+            
+            // Mostrar opciones
+            const optionsContainer = document.getElementById('game-options');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'game-option';
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => {
+                    checkAnswer(option === correctItem.translation, optionElement, correctItem.translation);
+                });
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Guardar datos del juego actual
+            currentGameData = {
+                correctAnswer: correctItem.translation,
+                type: dataType
+            };
+            
+            // Limpiar feedback anterior
+            document.getElementById('game-feedback').textContent = '';
+            document.getElementById('game-feedback').className = 'game-feedback';
+        }
+
+        // Generar juego de verbos
+        function generateVerbsGame(verbsData) {
+            // Seleccionar un verbo aleatorio
+            const randomIndex = Math.floor(Math.random() * verbsData.length);
+            const correctItem = verbsData[randomIndex];
+            
+            // Mostrar el verbo
+            document.getElementById('game-question').textContent = correctItem.verb;
+            
+            // Crear opciones (la correcta y algunas incorrectas)
+            let options = [correctItem.translation];
+            
+            // Añadir opciones incorrectas
+            while (options.length < 4) {
+                const randomOptionIndex = Math.floor(Math.random() * verbsData.length);
+                const randomOption = verbsData[randomOptionIndex].translation;
+                
+                if (!options.includes(randomOption)) {
+                    options.push(randomOption);
+                }
+            }
+            
+            // Mezclar opciones
+            options = shuffleArray(options);
+            
+            // Mostrar opciones
+            const optionsContainer = document.getElementById('game-options');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'game-option';
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => {
+                    checkAnswer(option === correctItem.translation, optionElement, correctItem.translation);
+                });
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Guardar datos del juego actual
+            currentGameData = {
+                correctAnswer: correctItem.translation,
+                type: 'verbs'
+            };
+            
+            // Limpiar feedback anterior
+            document.getElementById('game-feedback').textContent = '';
+            document.getElementById('game-feedback').className = 'game-feedback';
+        }
+
+        // Generar juego de presentaciones
+        function generateIntroductionsGame(introductionsData) {
+            // Seleccionar una frase aleatoria
+            const randomIndex = Math.floor(Math.random() * introductionsData.length);
+            const correctItem = introductionsData[randomIndex];
+            
+            // Mostrar la frase
+            document.getElementById('game-question').textContent = correctItem.phrase;
+            
+            // Crear opciones (la correcta y algunas incorrectas)
+            let options = [correctItem.translation];
+            
+            // Añadir opciones incorrectas
+            while (options.length < 4) {
+                const randomOptionIndex = Math.floor(Math.random() * introductionsData.length);
+                const randomOption = introductionsData[randomOptionIndex].translation;
+                
+                if (!options.includes(randomOption)) {
+                    options.push(randomOption);
+                }
+            }
+            
+            // Mezclar opciones
+            options = shuffleArray(options);
+            
+            // Mostrar opciones
+            const optionsContainer = document.getElementById('game-options');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'game-option';
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => {
+                    checkAnswer(option === correctItem.translation, optionElement, correctItem.translation);
+                });
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Guardar datos del juego actual
+            currentGameData = {
+                correctAnswer: correctItem.translation,
+                type: 'introductions'
+            };
+            
+            // Limpiar feedback anterior
+            document.getElementById('game-feedback').textContent = '';
+            document.getElementById('game-feedback').className = 'game-feedback';
+        }
+
+        // Generar juego de verbos to be
+        function generateVerbToBeGame() {
+            // Definir oraciones y respuestas
+            const sentences = [
+                { subject: "I", correct: "am", sentence: currentLanguage === 'en' ? "I ___ a student." : "Yo ___ estudiante." },
+                { subject: "You", correct: "are", sentence: currentLanguage === 'en' ? "You ___ my friend." : "Tú ___ mi amigo." },
+                { subject: "He", correct: "is", sentence: currentLanguage === 'en' ? "He ___ a doctor." : "Él ___ doctor." },
+                { subject: "She", correct: "is", sentence: currentLanguage === 'en' ? "She ___ happy." : "Ella ___ feliz." },
+                { subject: "It", correct: "is", sentence: currentLanguage === 'en' ? "It ___ a beautiful day." : "___ un día hermoso." },
+                { subject: "We", correct: "are", sentence: currentLanguage === 'en' ? "We ___ at home." : "Nosotros ___ en casa." },
+                { subject: "They", correct: "are", sentence: currentLanguage === 'en' ? "They ___ teachers." : "Ellos ___ profesores." }
+            ];
+            
+            // Seleccionar oración aleatoria
+            const randomIndex = Math.floor(Math.random() * sentences.length);
+            const correctItem = sentences[randomIndex];
+            
+            // Mostrar la oración
+            document.getElementById('game-question').textContent = correctItem.sentence;
+            
+            // Guardar datos del juego actual
+            currentGameData = {
+                correctAnswer: correctItem.correct,
+                type: 'verb-to-be'
+            };
+            
+            // Limpiar feedback anterior
+            document.getElementById('game-feedback').textContent = '';
+            document.getElementById('game-feedback').className = 'game-feedback';
+            
+            // Configurar eventos para las opciones
+            document.querySelectorAll('.game-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    checkVerbToBeAnswer(this.textContent);
+                });
+            });
+        }
+
+        // Generar juego de completar palabra
+        function generateCompleteWordGame(wordsData) {
+            // Seleccionar palabra aleatoria
+            const randomIndex = Math.floor(Math.random() * wordsData.length);
+            const wordItem = wordsData[randomIndex];
+            const word = wordItem.word.toLowerCase();
+            
+            // Guardar datos del juego actual
+            currentCompleteWordGame = {
+                word: word,
+                hint: wordItem.hint,
+                missingLetters: wordItem.missingLetters,
+                letters: [],
+                correctLetters: []
+            };
+            
+            // Determinar qué letras faltarán
+            const wordLength = word.length;
+            const missingIndices = [];
+            
+            while (missingIndices.length < Math.min(wordItem.missingLetters, wordLength)) {
+                const randomIndex = Math.floor(Math.random() * wordLength);
+                if (!missingIndices.includes(randomIndex)) {
+                    missingIndices.push(randomIndex);
+                }
+            }
+            
+            // Crear array de letras para mostrar
+            let displayWord = '';
+            for (let i = 0; i < wordLength; i++) {
+                if (missingIndices.includes(i)) {
+                    displayWord += '_ ';
+                    currentCompleteWordGame.correctLetters.push(word[i]);
+                } else {
+                    displayWord += word[i] + ' ';
+                }
+            }
+            
+            // Mostrar palabra con espacios
+            document.getElementById('word-to-complete').textContent = displayWord.trim();
+            document.getElementById('word-hint').textContent = wordItem.hint;
+            
+            // Crear letras disponibles (mezcla de letras correctas y algunas aleatorias)
+            let availableLetters = [...currentCompleteWordGame.correctLetters];
+            
+            // Añadir letras aleatorias hasta tener 10 letras en total
+            const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+            while (availableLetters.length < 10) {
+                const randomLetter = alphabet[Math.floor(Math.random() * alphabet.length)];
+                if (!availableLetters.includes(randomLetter) && !word.includes(randomLetter)) {
+                    availableLetters.push(randomLetter);
+                }
+            }
+            
+            // Mezclar letras
+            availableLetters = shuffleArray(availableLetters);
+            
+            // Mostrar letras disponibles
+            const lettersContainer = document.getElementById('letters-container');
+            lettersContainer.innerHTML = '';
+            
+            availableLetters.forEach(letter => {
+                const letterElement = document.createElement('div');
+                letterElement.className = 'letter-option';
+                letterElement.textContent = letter.toUpperCase();
+                letterElement.addEventListener('click', () => {
+                    selectLetterForWord(letter, letterElement);
+                });
+                lettersContainer.appendChild(letterElement);
+            });
+            
+            // Limpiar feedback anterior
+            document.getElementById('game-feedback').textContent = '';
+            document.getElementById('game-feedback').className = 'game-feedback';
+        }
+
+        // Generar juego de escribir palabra
+        function generateWriteWordGame(wordsData) {
+            // Seleccionar palabra aleatoria
+            const randomIndex = Math.floor(Math.random() * wordsData.length);
+            const wordItem = wordsData[randomIndex];
+            
+            // Guardar datos del juego actual
+            currentWriteWordGame = {
+                word: wordItem.word.toLowerCase(),
+                hint: wordItem.hint
+            };
+            
+            // Mostrar pista
+            document.getElementById('word-hint').textContent = wordItem.hint;
+            
+            // Mostrar imagen de ejemplo (usando iconos según la palabra)
+            const imageHint = document.getElementById('image-hint');
+            const icons = {
+                'house': 'fas fa-home',
+                'school': 'fas fa-school',
+                'family': 'fas fa-users',
+                'friend': 'fas fa-user-friends',
+                'water': 'fas fa-tint',
+                'apple': 'fas fa-apple-alt',
+                'table': 'fas fa-table',
+                'chair': 'fas fa-chair',
+                'book': 'fas fa-book',
+                'pen': 'fas fa-pen',
+                'casa': 'fas fa-home',
+                'escuela': 'fas fa-school',
+                'familia': 'fas fa-users',
+                'amigo': 'fas fa-user-friends',
+                'agua': 'fas fa-tint',
+                'manzana': 'fas fa-apple-alt',
+                'mesa': 'fas fa-table',
+                'silla': 'fas fa-chair',
+                'libro': 'fas fa-book',
+                'pluma': 'fas fa-pen'
+            };
+            
+            const iconClass = icons[wordItem.word.toLowerCase()] || 'fas fa-question';
+            imageHint.innerHTML = `<i class="${iconClass}"></i>`;
+            
+            // Limpiar input y feedback
+            document.getElementById('word-input').value = '';
+            document.getElementById('game-feedback').textContent = '';
+            document.getElementById('game-feedback').className = 'game-feedback';
+        }
+
+        // Verificar respuesta
+        function checkAnswer(isCorrect, optionElement, correctAnswer) {
+            totalQuestions++;
+            
+            const feedbackElement = document.getElementById('game-feedback');
+            
+            if (isCorrect) {
+                correctAnswers++;
+                feedbackElement.textContent = currentLanguage === 'en' ? 'Correct! Well done!' : '¡Correcto! ¡Bien hecho!';
+                feedbackElement.className = 'game-feedback correct';
+                optionElement.style.backgroundColor = 'var(--success)';
+                optionElement.style.color = 'white';
+                optionElement.style.borderColor = 'var(--success)';
+                
+                // Animación de éxito
+                optionElement.style.animation = 'bounce 0.5s';
+                
+                // Deshabilitar todas las opciones
+                document.querySelectorAll('.game-option').forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                });
+                
+                // Permitir nueva pregunta después de un breve retraso
+                setTimeout(() => {
+                    document.querySelectorAll('.game-option').forEach(opt => {
+                        opt.style.pointerEvents = 'auto';
+                        opt.style.backgroundColor = '';
+                        opt.style.color = '';
+                        opt.style.borderColor = '';
+                        opt.style.animation = '';
+                    });
+                    
+                    // Generar nueva pregunta según el tipo
+                    if (currentGameData.type === 'alphabet') {
+                        document.getElementById('random-letter').click();
+                    } else if (currentGameData.type === 'numbers') {
+                        document.getElementById('random-number').click();
+                    } else if (currentGameData.type === 'greetings') {
+                        document.getElementById('random-greeting').click();
+                    } else if (currentGameData.type === 'day' || currentGameData.type === 'month') {
+                        document.getElementById('random-day-month').click();
+                    } else if (currentGameData.type === 'verbs') {
+                        document.getElementById('random-verb').click();
+                    } else if (currentGameData.type === 'introductions') {
+                        document.getElementById('random-phrase').click();
+                    }
+                }, 1500);
+            } else {
+                feedbackElement.textContent = currentLanguage === 'en' ? `Incorrect. The correct answer is: ${correctAnswer}` : `Incorrecto. La respuesta correcta es: ${correctAnswer}`;
+                feedbackElement.className = 'game-feedback incorrect';
+                optionElement.style.backgroundColor = 'var(--danger)';
+                optionElement.style.color = 'white';
+                optionElement.style.borderColor = 'var(--danger)';
+                
+                // Animación de error
+                optionElement.style.animation = 'shake 0.5s';
+                
+                // Resaltar la respuesta correcta
+                document.querySelectorAll('.game-option').forEach(opt => {
+                    if (opt.textContent === correctAnswer) {
+                        opt.style.backgroundColor = 'var(--success)';
+                        opt.style.color = 'white';
+                        opt.style.borderColor = 'var(--success)';
+                    }
+                    opt.style.pointerEvents = 'none';
+                });
+                
+                // Permitir reintentar después de un breve retraso
+                setTimeout(() => {
+                    document.querySelectorAll('.game-option').forEach(opt => {
+                        opt.style.pointerEvents = 'auto';
+                        opt.style.backgroundColor = '';
+                        opt.style.color = '';
+                        opt.style.borderColor = '';
+                        opt.style.animation = '';
+                    });
+                }, 2000);
+            }
+            
+            updateScore();
+        }
+
+        // Verificar respuesta de verbo to be
+        function checkVerbToBeAnswer(selectedAnswer) {
+            totalQuestions++;
+            
+            const feedbackElement = document.getElementById('game-feedback');
+            
+            if (selectedAnswer === currentGameData.correctAnswer) {
+                correctAnswers++;
+                feedbackElement.textContent = currentLanguage === 'en' ? 'Correct! Well done!' : '¡Correcto! ¡Bien hecho!';
+                feedbackElement.className = 'game-feedback correct';
+                
+                // Animación de éxito
+                document.getElementById('game-question').style.animation = 'celebration 0.5s';
+                
+                // Generar nueva oración después de un breve retraso
+                setTimeout(() => {
+                    document.getElementById('game-question').style.animation = '';
+                    generateVerbToBeGame();
+                }, 1500);
+            } else {
+                feedbackElement.textContent = currentLanguage === 'en' ? `Incorrect. The correct answer is: ${currentGameData.correctAnswer}` : `Incorrecto. La respuesta correcta es: ${currentGameData.correctAnswer}`;
+                feedbackElement.className = 'game-feedback incorrect';
+                
+                // Animación de error
+                document.getElementById('game-question').style.animation = 'shake 0.5s';
+                
+                // Permitir reintentar después de un breve retraso
+                setTimeout(() => {
+                    document.getElementById('game-question').style.animation = '';
+                }, 1000);
+            }
+            
+            updateScore();
+        }
+
+        // Seleccionar letra para completar palabra
+        function selectLetterForWord(letter, letterElement) {
+            if (currentCompleteWordGame.letters.includes(letter)) {
+                return; // Letra ya seleccionada
+            }
+            
+            // Añadir letra a las seleccionadas
+            currentCompleteWordGame.letters.push(letter);
+            letterElement.classList.add('used');
+            
+            // Actualizar palabra mostrada
+            const word = currentCompleteWordGame.word;
+            let displayWord = '';
+            let correctCount = 0;
+            
+            for (let i = 0; i < word.length; i++) {
+                if (currentCompleteWordGame.correctLetters.includes(word[i])) {
+                    // Esta posición debería tener una letra que falta
+                    const letterIndex = currentCompleteWordGame.correctLetters.indexOf(word[i]);
+                    if (letterIndex < currentCompleteWordGame.letters.length) {
+                        displayWord += currentCompleteWordGame.letters[letterIndex] + ' ';
+                        correctCount++;
+                    } else {
+                        displayWord += '_ ';
+                    }
+                } else {
+                    displayWord += word[i] + ' ';
+                    correctCount++;
+                }
+            }
+            
+            document.getElementById('word-to-complete').textContent = displayWord.trim();
+            
+            // Verificar si la palabra está completa
+            if (correctCount === word.length) {
+                // Verificar si las letras son correctas
+                let isCorrect = true;
+                for (let i = 0; i < currentCompleteWordGame.correctLetters.length; i++) {
+                    if (currentCompleteWordGame.letters[i] !== currentCompleteWordGame.correctLetters[i]) {
+                        isCorrect = false;
+                        break;
+                    }
+                }
+                
+                const feedbackElement = document.getElementById('game-feedback');
+                
+                if (isCorrect) {
+                    correctAnswers++;
+                    totalQuestions++;
+                    feedbackElement.textContent = currentLanguage === 'en' ? 'Congratulations! Word completed!' : '¡Felicidades! ¡Palabra completada!';
+                    feedbackElement.className = 'game-feedback correct';
+                    
+                    // Animación de éxito
+                    document.getElementById('word-to-complete').style.animation = 'celebration 0.5s';
+                    
+                    // Deshabilitar todas las letras
+                    document.querySelectorAll('.letter-option').forEach(opt => {
+                        opt.style.pointerEvents = 'none';
+                    });
+                    
+                    // Nueva palabra después de un retraso
+                    setTimeout(() => {
+                        updateScore();
+                        generateCompleteWordGame(learningData[selectedLanguageToLearn].wordsForGames);
+                    }, 2000);
+                } else {
+                    feedbackElement.textContent = currentLanguage === 'en' ? 'Try again! Some letters are incorrect.' : '¡Intenta de nuevo! Algunas letras son incorrectas.';
+                    feedbackElement.className = 'game-feedback incorrect';
+                    
+                    // Animación de error
+                    document.getElementById('word-to-complete').style.animation = 'shake 0.5s';
+                    
+                    // Permitir reintentar después de un breve retraso
+                    setTimeout(() => {
+                        document.getElementById('word-to-complete').style.animation = '';
+                    }, 1000);
+                }
+            }
+        }
+
+        // Verificar palabra escrita
+        function checkWriteWordAnswer() {
+            const userInput = document.getElementById('word-input').value.toLowerCase().trim();
+            const correctWord = currentWriteWordGame.word.toLowerCase();
+            
+            const feedbackElement = document.getElementById('game-feedback');
+            
+            if (userInput === correctWord) {
+                correctAnswers++;
+                totalQuestions++;
+                feedbackElement.textContent = currentLanguage === 'en' ? 'Correct! Well done!' : '¡Correcto! ¡Bien hecho!';
+                feedbackElement.className = 'game-feedback correct';
+                
+                // Animación de éxito
+                document.getElementById('image-hint').style.animation = 'celebration 0.5s';
+                
+                // Nueva palabra después de un retraso
+                setTimeout(() => {
+                    updateScore();
+                    generateWriteWordGame(learningData[selectedLanguageToLearn].wordsForGames);
+                }, 1500);
+            } else {
+                feedbackElement.textContent = currentLanguage === 'en' ? `Incorrect. Try again! The word is "${correctWord}".` : `Incorrecto. ¡Intenta de nuevo! La palabra es "${correctWord}".`;
+                feedbackElement.className = 'game-feedback incorrect';
+                
+                // Animación de error
+                document.getElementById('image-hint').style.animation = 'shake 0.5s';
+                
+                // Limpiar animación después de un retraso
+                setTimeout(() => {
+                    document.getElementById('image-hint').style.animation = '';
+                }, 1000);
+            }
+        }
+
+        // Reproducir audio de palabra
+        function playWordAudio() {
+            // En un entorno real, aquí cargaríamos un archivo de audio
+            // Por ahora, mostraremos un mensaje
+            const feedbackElement = document.getElementById('game-feedback');
+            feedbackElement.textContent = currentLanguage === 'en' ? 'Audio playing: "' + currentWriteWordGame.word + '"' : 'Audio reproduciendo: "' + currentWriteWordGame.word + '"';
+            feedbackElement.className = 'game-feedback';
+            
+            // Simular reproducción de audio con animación
+            const audioButton = document.getElementById('play-audio');
+            audioButton.style.animation = 'pulse 1s';
+            setTimeout(() => {
+                audioButton.style.animation = '';
+            }, 1000);
+        }
+
+        // Reiniciar juego
+        function resetGame() {
+            if (document.getElementById('game-question')) {
+                document.getElementById('game-question').textContent = '?';
+            }
+            
+            if (document.getElementById('game-options')) {
+                document.getElementById('game-options').innerHTML = `
+                    <div class="game-option">${currentLanguage === 'en' ? 'Waiting...' : 'Esperando...'}</div>
+                `;
+            }
+            
+            if (document.getElementById('game-feedback')) {
+                document.getElementById('game-feedback').textContent = '';
+                document.getElementById('game-feedback').className = 'game-feedback';
+            }
+        }
+
+        // Actualizar puntuación
+        function updateScore() {
+            if (document.getElementById('correct-count')) {
+                document.getElementById('correct-count').textContent = correctAnswers;
+            }
+            
+            if (document.getElementById('total-count')) {
+                document.getElementById('total-count').textContent = totalQuestions;
+            }
+        }
+
+        // Mezclar array (para las opciones)
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Resaltar el idioma seleccionado para aprender
+        function highlightSelectedLanguage() {
+            // Remover resaltado anterior
+            englishOption.style.borderColor = 'transparent';
+            spanishOption.style.borderColor = 'transparent';
+            englishOption.style.animation = 'none';
+            spanishOption.style.animation = 'none';
+            
+            // Aplicar resaltado al seleccionado
+            if (selectedLanguageToLearn === 'english') {
+                englishOption.style.borderColor = 'var(--primary)';
+                englishOption.style.animation = 'pulse 1.5s infinite';
+            } else if (selectedLanguageToLearn === 'spanish') {
+                spanishOption.style.borderColor = 'var(--secondary)';
+                spanishOption.style.animation = 'pulse 1.5s infinite';
+            }
+        }
+
+        // Animar botón al hacer clic
+        function animateButton(button) {
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // Event Listeners
+        languageToggle.addEventListener('change', function() {
+            const lang = this.checked ? 'es' : 'en';
+            changeLanguage(lang);
+            
+            // Efecto visual en el switch
+            const slider = document.querySelector('.language-slider');
+            slider.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                slider.style.transform = 'scale(1)';
+            }, 300);
+        });
+
+        startEnglishBtn.addEventListener('click', function() {
+            selectedLanguageToLearn = 'english';
+            highlightSelectedLanguage();
+            animateButton(this);
+            alert(currentLanguage === 'en' ? 'Starting English lessons!' : '¡Comenzando lecciones de inglés!');
+        });
+
+        startSpanishBtn.addEventListener('click', function() {
+            selectedLanguageToLearn = 'spanish';
+            highlightSelectedLanguage();
+            animateButton(this);
+            alert(currentLanguage === 'en' ? 'Starting Spanish lessons!' : '¡Comenzando lecciones de español!');
+        });
+
+        // Inicializar la aplicación
+        function initApp() {
+            changeLanguage('en');
+            renderModules();
+            
+            // Añadir efectos hover a las opciones de idioma
+            englishOption.addEventListener('mouseenter', () => {
+                if (selectedLanguageToLearn !== 'english') {
+                    englishOption.style.borderColor = 'var(--primary-light)';
+                }
+            });
+            
+            englishOption.addEventListener('mouseleave', () => {
+                if (selectedLanguageToLearn !== 'english') {
+                    englishOption.style.borderColor = 'transparent';
+                }
+            });
+            
+            spanishOption.addEventListener('mouseenter', () => {
+                if (selectedLanguageToLearn !== 'spanish') {
+                    spanishOption.style.borderColor = 'var(--secondary-light)';
+                }
+            });
+            
+            spanishOption.addEventListener('mouseleave', () => {
+                if (selectedLanguageToLearn !== 'spanish') {
+                    spanishOption.style.borderColor = 'transparent';
+                }
+            });
+            
+            // Inicializar animaciones de las barras de progreso
+            setTimeout(() => {
+                document.querySelectorAll('.progress-fill').forEach(fill => {
+                    // La animación ya se aplica con CSS transition
+                    // Solo necesitamos asegurarnos de que se active
+                    const width = fill.style.width;
+                    fill.style.width = '0';
+                    setTimeout(() => {
+                        fill.style.width = width;
+                    }, 100);
+                });
+            }, 500);
+        }
+
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
